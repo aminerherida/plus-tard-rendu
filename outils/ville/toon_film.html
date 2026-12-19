@@ -357,6 +357,41 @@ function carnet(lines,upto){const g=CARN_T.image.getContext('2d');g.fillStyle='#
 const TAB=G(0,0,0,S);box(1.8,0.12,1.2,0x2a2a2e,0,0,0,TAB,0.05);const tsc=mesh(new THREE.PlaneGeometry(1.64,1.04),new THREE.MeshBasicMaterial({color:0x7ad8ff,toneMapped:false}),0,0.07,0,TAB,false);tsc.rotation.x=-PI/2;TAB.visible=false;
 // lune rouge flottante (plans d'ambiance)
 
+// ---------- couche « univers riche » : objets de vie en plus dans chaque lieu ----------
+function riche(n,fn){const g0=SETS[n],n0=S.children.length;fn(OFF[n]);for(const o of S.children.slice(n0))g0.add(o)}
+const _rs=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(91);
+const COLS=[0xc65a3c,0x3a6a8a,0xe3a032,0x5a8a4a,0x8a4a7a,0xd8d0b8,0x2e4a5a,0xb8483a];
+function livres(par,x,y,z,n,h){let xx=x;for(let i=0;i<n;i++){const w=0.22+_rs()*0.2,hh=h*(0.75+_rs()*0.3);box(w,hh,0.8,COLS[Math.floor(_rs()*COLS.length)],xx+w/2,y+hh/2,z,par,0.5);xx+=w+0.02}}
+function etagere(ox,x,z,ry,w,niv){const g=G(ox+x,0,z,S);g.rotation.y=ry||0;box(w,niv*2.3+0.2,0.1,0x5a3e28,0,(niv*2.3+0.2)/2,-0.5,g,0.2);for(const s of[-1,1])box(0.2,niv*2.3,1.2,0x6c4a30,s*w/2,niv*1.15,0,g,0.2);for(let i=0;i<=niv;i++){box(w,0.18,1.2,0x6c4a30,0,0.1+i*2.3,0,g,0.2);if(i<niv)livres(g,-w/2+0.4,0.2+i*2.3,0,Math.floor(w/0.35),1.8)}return g}
+function vase(par,x,y,z,c){mesh(CYL(0.28,0.22,0.7),mc(c||0x3a6a8a),x,y+0.35,z,par);for(let i=0;i<6;i++){const f=mesh(SPH(0.2,8,6),mc([0xe9506a,0xf2c14a,0xf4f0e8][i%3]),x+Math.sin(i*1.4)*0.35,y+1.2+Math.cos(i*2)*0.25,z+Math.cos(i*1.4)*0.2,par);mesh(CYL(0.025,0.025,0.8),mc(0x4a8a4a),f.position.x,y+0.9,f.position.z,par)}}
+function plante(par,x,z,s){const g=G(x,0,z,par);mesh(CYL(0.7*s,0.5*s,1.1*s),mc(0xc9703c),0,0.55*s,0,g);for(let i=0;i<9;i++){const l=mesh(SPH(0.5*s,8,6),mc(i%2?0x3f8a4a:0x58a05a),Math.sin(i*0.9)*0.8*s,(1.5+i*0.28)*s,Math.cos(i*0.9)*0.8*s,g);l.scale.set(0.5,1.5,0.3);l.rotation.z=Math.sin(i*1.3)*0.7;l.rotation.y=i}}
+function guirlande(ox,x0,x1,y,z,n){for(let i=0;i<n;i++){const t=i/(n-1),x=x0+(x1-x0)*t,yy=y-Math.sin(t*PI)*1.2;mesh(SPH(0.16,8,6),new THREE.MeshStandardMaterial({color:0xfff2c0,emissive:[0xffc060,0xff9050,0xffe090][i%3],emissiveIntensity:1.6}),ox+x,yy,z,S)}}
+function tapis(ox,x,z,w,d,c,c2){mesh(new THREE.BoxGeometry(w,0.07,d),mc(c),ox+x,0.1,z,S);mesh(new THREE.BoxGeometry(w*0.8,0.09,d*0.8),mc(c2),ox+x,0.11,z,S)}
+function rideaux(ox,x,y,z,w,h,c){for(const s of[-1,1]){const g=box(w*0.28,h,0.5,c,ox+x+s*w*0.5,y,z,S,0.8);g.rotation.z=s*0.02}box(w*1.35,0.16,0.2,0x3a2a1e,ox+x,y+h/2+0.1,z,S)}
+function cadreMur(ox,x,y,z,w,h,c){box(w+0.3,h+0.3,0.14,0x4a3020,ox+x,y,z,S,0.1);box(w,h,0.16,c,ox+x,y,z,S,0.6)}
+riche('salon',ox=>{
+ etagere(ox,-12.3,-3,PI/2,6.4,3);rideaux(ox,6.2,5.6,-8.4,5.2,5.4,0xc65a3c);vase(S,ox+4,2.9,-7.6,0x3a6a8a);vase(S,ox-1.8,3.65,-1.2,0xc65a3c);
+ livres(S,ox-3.1,3.0,-1.0,5,0.7);plante(S,ox-11.2,-7.2,1.1);plante(S,ox+12,-3,0.8);guirlande(ox,-12,12,9.2,-8.4,22);
+ tapis(ox,6,3.6,6,3.8,0x3a6a8a,0xe3a032);for(const [x,z,c] of[[-4.5,2.5,0xe3a032],[-2.6,3.4,0xc65a3c],[8.8,2.8,0x5a8a4a]]){const q=box(1.5,0.7,1.5,c,ox+x,0.45,z,S,0.9);q.rotation.y=x}
+ cadreMur(ox,-9.6,5.4,-8.6,1.5,1.5,0x4a7a9a);cadreMur(ox,2.2,7.4,-8.6,1.2,1.2,0xe3a032);box(0.6,2.2,0.6,0x4a3020,ox+9.6,1.1,-5.9,S,0.3);
+ mesh(SPH(0.5,10,8),mc(0xc65a3c),ox+2,0.6,2.6,S);mesh(SPH(0.35,10,8),mc(0xf1ead8),ox+2.9,0.45,3.1,S)});
+riche('cuisine',ox=>{
+ etagere(ox,-12.3,-2,PI/2,5.4,2);for(let i=0;i<5;i++){mesh(CYL(0.45,0.4,0.6),mc(COLS[i]),ox-9+i*1.1,3.2,-7.5,S);mesh(CYL(0.22,0.22,0.9),mc(0xd8d0b8),ox+4.8+i*0.5,3.45,-7.6,S)}
+ for(let i=0;i<4;i++){mesh(CYL(0.04,0.04,1.4),mc(0x555),ox-8+i*2.2,8.6,-8.2,S);mesh(CYL(0.55,0.45,0.5),mc(0xc9783c),ox-8+i*2.2,7.4,-8.2,S)}
+ guirlande(ox,-11,11,9.2,-8.4,20);plante(S,ox-11.5,-6,1.0);plante(S,ox+12,2,0.9);tapis(ox,0.5,-1.8,9,5.4,0xd8c08a,0xc55a3a);
+ for(let i=0;i<4;i++)box(1.1,0.1,0.7,0xe9e0c8,ox+0.8+i*0.6,2.82+i*0.1,-2.6+i*0.2,S,0.8);mesh(CYL(0.4,0.4,0.9),mc(0xe33a3a),ox-1.8,3.2,-2.4,S);cadreMur(ox,7,6.4,-8.6,1.8,1.8,0x5a8a4a)});
+riche('chambre',ox=>{
+ etagere(ox,-12.3,-1,PI/2,5.4,3);guirlande(ox,-12,12,9.2,-8.4,22);plante(S,ox+11.8,-6.5,1.1);tapis(ox,4,2.6,7,4.4,0x3a5a8a,0xe3a032);
+ for(let i=0;i<4;i++){const b=mesh(SPH(0.45,10,8),mc(COLS[i+1]),ox+8+i*0.9,0.5,3.8+i%2,S)}for(let i=0;i<14;i++){const s=mesh(SPH(0.1,6,5),new THREE.MeshStandardMaterial({color:0xfff0a0,emissive:0xffe070,emissiveIntensity:1.5}),ox+(-11+_rs()*22),5+_rs()*4,-8.4,S)}
+ cadreMur(ox,3,6.6,-8.6,2,2.4,0x3a5a8a);cadreMur(ox,6.2,6.8,-8.6,1.4,1.4,0xe3a032);box(2.4,1.4,1.8,0x6c4a30,ox+6,0.7,-7.6,S,0.2);mesh(SPH(0.6,10,8),mc(0xe3a032),ox+6,2.0,-7.6,S)});
+riche('hop',ox=>{
+ guirlande(ox,-4,12,9.2,-8.4,10);plante(S,ox+11.5,-6.5,1.0);for(let i=0;i<3;i++){box(2,1.2,0.14,0xe9eef0,ox-9+i*2.4,8.0,-8.55,S,0.2);box(0.9,0.9,0.16,COLS[i],ox-9+i*2.4,8.0,-8.5,S,0.5)}
+ vase(S,ox-5.5,0.1,-7.6,0xe9eef0);box(2.4,1.8,1.4,0xe6ecee,ox+6.5,0.9,-7.6,S,0.2);mesh(SPH(0.5,10,8),mc(0xe9506a),ox+6.5,2.2,-7.6,S);rideaux(ox,7.6,5.8,-8.4,4.8,5.0,0xbcd4d8)});
+riche('place',ox=>{
+ for(let i=0;i<3;i++)arbT(S,ox-18+i*9,-16,0xd8a040,0.9+i*0.1);for(let i=0;i<6;i++){const b=G(ox-12+i*5,0,-15,S);box(3.6,0.35,1.2,0x6c4a30,0,1.3,0,b,0.2);box(3.6,1.2,0.2,0x6c4a30,0,2.2,-0.5,b,0.2);box(0.3,1.2,1.0,0x3a2a1e,-1.5,0.6,0,b);box(0.3,1.2,1.0,0x3a2a1e,1.5,0.6,0,b)}
+ for(let i=0;i<10;i++){const p=G(ox-14+i*3.2,0,-14+_rs()*2,S);mesh(CYL(0.5,0.4,0.9),mc(0xc9703c),0,0.45,0,p);for(let k=0;k<4;k++)mesh(SPH(0.28,8,6),mc([0xe9506a,0xf2c14a,0xffffff,0xc65a8a][k]),Math.sin(k*1.6)*0.3,1.1+k*0.08,Math.cos(k*1.6)*0.3,p)}
+ for(let i=0;i<10;i++)mesh(SPH(0.9,10,8),mc(COLS[i%8]),ox-14+i*3,9+Math.sin(i)*1.0,-17,S).scale.set(1,1.25,1);guirlande(ox,-16,16,10.6,-17,34)});
+
 // ===== PLUS TARD : personnages + plans =====
 // Apparence provisoire (à valider par Amine) : peau 1 (brun clair), cheveux foncés.
 const LEO=mkPerso({sk:0,hair:0x4a2c18,boucles:1,shirt:0xe3a032,jean:0x2a3a6a,shoe:0xf4f4f4,h:0.8,iris:'#2a1a10'});
@@ -367,7 +402,7 @@ const INF=mkPerso({sk:0,hair:0x6a3a22,chignon:1,shirt:0x49a6a0,jean:0x49a6a0,sho
 const MAIRE=mkPerso({sk:0,hair:0x8a8a90,shirt:0x34384a,jean:0x2a2e3c,shoe:0x1a1a1a,h:1.18,iris:'#3a2a20',lunettes:2});
 const ROUX=mkPerso({sk:0,hair:0xe6e6ea,chignon:1,lunettes:1,shirt:0x8a4a6a,jean:0x4a3a4a,shoe:0x5a3a2a,h:0.98,iris:'#3a2a20'});
 const SOEUR=mkPerso({sk:0,hair:0xdcdce0,chignon:1,shirt:0x6a8a68,jean:0x5a6a58,shoe:0x5a4030,h:0.96,iris:'#3a2a20'});
-const PASS=[[2,0x4a6fb0,0x2a1a10,1.1],[0,0xc8503a,0x8a4a22,1.0],[3,0x5a9a6a,0x1a1410,1.12],[1,0xd8a03a,0x3a2a1a,1.04],[0,0x8a5aa0,0x1a1a1a,1.08],[2,0x3a8a9a,0x2a1a10,0.98],[1,0xb85a6a,0x4a2a1a,1.06]].map(a=>mkPerso({sk:a[0],shirt:a[1],hair:a[2],h:a[3],jean:0x34384a,shoe:0xe8e8e8,long:a[0]===0&&a[1]===0xc8503a,iris:'#2a1a10'}));
+const PASS=[[0,0x4a6fb0,0x2a1a10,1.1],[0,0xc8503a,0x8a4a22,1.0],[1,0x5a9a6a,0x1a1410,1.12],[1,0xd8a03a,0x3a2a1a,1.04],[0,0x8a5aa0,0x1a1a1a,1.08],[0,0x3a8a9a,0x2a1a10,0.98],[1,0xb85a6a,0x4a2a1a,1.06]].map(a=>mkPerso({sk:a[0],shirt:a[1],hair:a[2],h:a[3],jean:0x34384a,shoe:0xe8e8e8,long:a[0]===0&&a[1]===0xc8503a,iris:'#2a1a10'}));
 gants(MAIRE);
 const AMB={
  jour:{bg:0x9ec8e4,hc:0xfff1dc,hg:0x8a7a60,hi:0.8,sc:0xffe6b8,si:2.0,sp:[14,24,18],ex:0.92},
@@ -416,7 +451,7 @@ sh(51.5,'cuisine','int',[[O.cuisine-3,4.8,3.4],[O.cuisine-1.6,4.7,2.4]],[[O.cuis
 // ---- 12-14. plus tard (tablette) ----
 sh(53.54,'salon','int',[[O.salon+4,4.0,7],[O.salon+2,3.6,5]],[[O.salon-1,2.6,-2.5],[O.salon-2,2.6,-3]],[48,42],(u,t)=>{const o=O.salon;sit(LEO,o-1,2.3,-3.5,-0.2,'neutre');arm(LEO,1,-1.5,0.3,-0.4);arm(LEO,-1,-1.5,-0.3,0.4);head(LEO,0.35,0,0);TAB.visible=true;TAB.position.set(o-1,2.85,-1.7);TAB.rotation.set(0.25,-0.1,0);PAPA.g.visible=false;stand(PAPA,o+5.5,-6,-0.4,'sourire');PAPA.talk=0;head(PAPA,0,-0.3,0)},{lamp:[O.salon-10,7,-4,0xffc070,40]});
 sh(56.16,'salon','int',[[O.salon-1.0,4.0,3.8],[O.salon-0.8,3.8,3.0]],[[O.salon-1,3.0,-3.5],[O.salon-1,3.0,-3.5]],[38,34],(u,t)=>{const o=O.salon;sit(LEO,o-1,2.3,-3.5,0.0,u<0.5?'neutre':'doute');arm(LEO,1,-1.5,0.3,-0.4);arm(LEO,-1,-1.5,-0.3,0.4);head(LEO,0.3,0,0);TAB.visible=true;TAB.position.set(o-1,2.85,-2.1);TAB.rotation.set(0.25,0,0);LEO.look=0},{lamp:[O.salon-10,7,-4,0xffc070,40]});
-sh(58.6,'salon','int',[[O.salon+8,4.4,0.6],[O.salon+7.0,4.3,-0.6]],[[O.salon+5,4.0,-5],[O.salon+5.2,4.0,-5]],[38,32],(u,t)=>{const o=O.salon;stand(PAPA,o+5.2,-5,-0.5,'sourire');arm(PAPA,-1,-0.4,-0.1);arm(PAPA,1,-0.4,0.12);head(PAPA,0,-0.35,0);PAPA.look=-0.5},{lamp:[O.salon-10,7,-4,0xffc070,40]});
+sh(58.6,'salon','int',[[O.salon+10,5.0,4.4],[O.salon+9,4.8,3.2]],[[O.salon+5,4.0,-5],[O.salon+5.2,4.0,-5]],[44,40],(u,t)=>{const o=O.salon;stand(PAPA,o+5.2,-5,-0.5,'sourire');arm(PAPA,-1,-0.4,-0.1);arm(PAPA,1,-0.4,0.12);head(PAPA,0,-0.35,0);PAPA.look=-0.5},{lamp:[O.salon-10,7,-4,0xffc070,40]});
 sh(61.22,'salon','int',[[O.salon+3.6,4.9,3.4],[O.salon+4.6,4.8,2.2]],[[O.salon+5.2,4.1,-5],[O.salon+5.2,4.1,-5]],[38,32],(u,t)=>{const o=O.salon;stand(PAPA,o+5.2,-5,-0.35,u<0.5?'sourire':'triste');PAPA.talk=u<0.35?1:0;arm(PAPA,1,u<0.5?-0.4:-1.3,0.1,u<0.5?0:-0.6);arm(PAPA,-1,-0.4,-0.1);nu(PAPA,false)},{lamp:[O.salon-10,7,-4,0xffc070,40]});
 // ---- 15. jeu de dames ----
 sh(64.0,'salon','int',[[O.salon+3,5.6,-2.0],[O.salon+1.8,5.2,-3.4]],[[O.salon+0.8,3.3,-7.7],[O.salon+0.8,3.3,-7.7]],[34,26],(u,t)=>{const o=O.salon;DAMES.visible=true;DAMES.position.set(o+0.8,3.1,-7.6);DAMES.rotation.set(0,0,0);damesN(Math.floor(u*24));stand(PAPA,o+3.4,-5.4,-0.5,'sourire');arm(PAPA,-1,-1.9-0.1*Math.sin(u*40),-0.2,0.7);arm(PAPA,1,-0.3,0.1);head(PAPA,0.35,-0.4,0)},{lamp:[O.salon-10,7,-4,0xffc070,40]});
@@ -483,7 +518,9 @@ function frame(t){const k=trouve(t),s=SH[k],u=cl((t-s.t0)/(s.t1-s.t0),0,1),e=eas
  const tg=lerpA(s.look[0],s.look[1],e);tg[0]+=0;sun.target.position.set(tg[0],0,tg[2]-3);sun.position.set(tg[0]+a.sp[0],a.sp[1]+4,tg[2]-3+a.sp[2]);const sc2=sun.shadow.camera;sc2.left=-26;sc2.right=26;sc2.top=26;sc2.bottom=-26;sc2.near=1;sc2.far=140;sc2.updateProjectionMatrix();sun.target.updateMatrixWorld();
  if(s.lamp){LAMP.position.set(s.lamp[0],s.lamp[1],s.lamp[2]);LAMP.color.setHex(s.lamp[3]);LAMP.intensity=s.lamp[4]}else LAMP.intensity=0;
  let i=0;for(const c of CH){if(c.g.visible)idle(c,t,i);i++}
- const p=lerpA(s.cam[0],s.cam[1],e);const sw=Math.sin(t*0.7)*0.04;cam.position.set(p[0]+sw,p[1]+Math.sin(t*0.9)*0.03,p[2]);cam.lookAt(tg[0],tg[1],tg[2]);cam.fov=Array.isArray(s.fov)?lerp(s.fov[0],s.fov[1],e):s.fov;cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ const ev=1-Math.pow(1-u,2.4),eq=e*0.35+ev*0.65;const p=lerpA(s.cam[0],s.cam[1],eq);const dr=(k%2?1:-1),tt=t-s.t0;
+ {let dx=p[0]-tg[0],dz=p[2]-tg[2];const ang=dr*(0.30*(u-0.35))+dr*0.45*Math.exp(-tt*6.5);const ca=Math.cos(ang),sa=Math.sin(ang),zoom=1+0.16*Math.exp(-tt*5)-0.10*u;const nx=(dx*ca-dz*sa)*zoom,nz=(dx*sa+dz*ca)*zoom;p[0]=tg[0]+nx;p[2]=tg[2]+nz;p[1]+=0.5*Math.exp(-tt*5)*dr}
+ p[1]=Math.max(p[1],1.6);const sw=Math.sin(t*1.3)*0.07;cam.position.set(p[0]+sw,p[1]+Math.sin(t*1.7)*0.06,p[2]);cam.lookAt(tg[0],tg[1],tg[2]);cam.rotateZ(dr*0.05*Math.exp(-tt*5)+Math.sin(t*0.8)*0.008);cam.fov=(Array.isArray(s.fov)?lerp(s.fov[0],s.fov[1],eq):s.fov)*(1+0.07*Math.exp(-tt*6));cam.updateProjectionMatrix();cam.updateMatrixWorld();
  if(s.carn&&CARN.visible){const d=2.2,vh=2*d*Math.tan(cam.fov*PI/360),sc=s.carn.frac*vh/3.5;CARN.scale.setScalar(sc);const fw=new THREE.Vector3(0,0,-1).applyQuaternion(cam.quaternion),dn=new THREE.Vector3(0,1,0).applyQuaternion(cam.quaternion);CARN.position.copy(cam.position).addScaledVector(fw,d).addScaledVector(dn,s.carn.dy*vh);CARN.quaternion.copy(cam.quaternion);CARN.rotateX(-0.12)}
 
  FADE.style.opacity=String(Math.max(cl(1-t/0.5,0,1),cl((t-(DUR-1.4))/1.4,0,1)));sousTitre(t);
