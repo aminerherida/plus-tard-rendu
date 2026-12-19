@@ -370,8 +370,8 @@ function tapis(ox,x,z,w,d,c,c2){mesh(new THREE.BoxGeometry(w,0.07,d),mc(c),ox+x,
 function rideaux(ox,x,y,z,w,h,c){for(const s of[-1,1]){const g=box(w*0.28,h,0.5,c,ox+x+s*w*0.5,y,z,S,0.8);g.rotation.z=s*0.02}box(w*1.35,0.16,0.2,0x3a2a1e,ox+x,y+h/2+0.1,z,S)}
 function cadreMur(ox,x,y,z,w,h,c){box(w+0.3,h+0.3,0.14,0x4a3020,ox+x,y,z,S,0.1);box(w,h,0.16,c,ox+x,y,z,S,0.6)}
 riche('salon',ox=>{
- etagere(ox,-12.3,-3,PI/2,6.4,3);rideaux(ox,6.2,5.6,-8.4,5.2,5.4,0xc65a3c);vase(S,ox+4,2.9,-7.6,0x3a6a8a);vase(S,ox-1.8,3.65,-1.2,0xc65a3c);
- livres(S,ox-3.1,3.0,-1.0,5,0.7);plante(S,ox-11.2,-7.2,1.1);plante(S,ox+12,-3,0.8);guirlande(ox,-12,12,9.2,-8.4,22);
+ etagere(ox,-12.3,-3,PI/2,6.4,3);rideaux(ox,6.2,5.6,-8.4,5.2,5.4,0xc65a3c);vase(S,ox+4,2.9,-7.6,0x3a6a8a);
+plante(S,ox-11.2,-7.2,1.1);plante(S,ox+12,-3,0.8);guirlande(ox,-12,12,9.2,-8.4,22);
  tapis(ox,6,3.6,6,3.8,0x3a6a8a,0xe3a032);for(const [x,z,c] of[[-4.5,2.5,0xe3a032],[-2.6,3.4,0xc65a3c],[8.8,2.8,0x5a8a4a]]){const q=box(1.5,0.7,1.5,c,ox+x,0.45,z,S,0.9);q.rotation.y=x}
  cadreMur(ox,-9.6,5.4,-8.6,1.5,1.5,0x4a7a9a);cadreMur(ox,2.2,7.4,-8.6,1.2,1.2,0xe3a032);box(0.6,2.2,0.6,0x4a3020,ox+9.6,1.1,-5.9,S,0.3);
  mesh(SPH(0.5,10,8),mc(0xc65a3c),ox+2,0.6,2.6,S);mesh(SPH(0.35,10,8),mc(0xf1ead8),ox+2.9,0.45,3.1,S)});
